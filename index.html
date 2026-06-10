@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VERIHIRE AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<div class="box">
+    <h1>🤖 VERIHIRE AI</h1>
+    <p class="subtitle">Smart ML-powered job scam analysis</p>
+
+    <form method="POST">
+        <textarea name="job" placeholder="Paste job description here..." required></textarea>
+        <input type="text" name="email" placeholder="Company Email">
+        <input type="text" name="link" placeholder="Website Link">
+        <button type="submit">Analyze with AI ✨</button>
+    </form>
+
+    {% if result %}
+        <div class="result-box slide-up">
+            <h2>{{ result }}</h2>
+            <h3>Risk Score: {{ risk }}%</h3>
+            <div class="risk-bar">
+                <div class="risk-fill" style="width: {{ risk }}%;"></div>
+            </div>
+            <p>{{ message }}</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
